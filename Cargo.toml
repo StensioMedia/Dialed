@@ -1,0 +1,30 @@
+[package]
+name = "dialed"
+version = "1.1.0"
+license = "MIT"
+edition = "2024"
+publish = false
+
+[workspace]
+members = ["crates/dialed-config", "crates/dialed-mcp"]
+resolver = "3"
+
+[dependencies]
+dialed-config = { path = "crates/dialed-config" }
+eframe = { version = "0.37", default-features = false, features = ["glow"] }
+hidapi = "2.6.7"
+log = "0.4.35"
+toml = "1.2.2"
+tray-icon = "0.26.1"
+windows = { version = "0.62.2", features = ["Win32_Foundation", "Win32_UI_WindowsAndMessaging", "Win32_UI_Input", "Win32_UI_Input_KeyboardAndMouse", "Win32_System_LibraryLoader", "Win32_System_Threading", "Win32_Devices_HumanInterfaceDevice", "Win32_Storage_FileSystem", "Win32_Security", "Win32_System_Registry", "Win32_Graphics_Gdi", "Win32_UI_HiDpi", "Win32_System_SystemInformation", "Win32_System_Console"] }
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"
+
+[build-dependencies]
+embed-resource = "3.0.11"
+png = "0.18.1"

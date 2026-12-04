@@ -1,0 +1,10 @@
+[package]
+name = "dialed-config"
+version = "1.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+
+[dependencies]
+serde = { version = "1.0.229", features = ["derive"] }
+toml = "1.2.2"

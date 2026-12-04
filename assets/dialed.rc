@@ -1,0 +1,33 @@
+// Template: build.rs replaces @TOKENS@ and writes the result to OUT_DIR.
+#include <winver.h>
+
+1 ICON "@ICO@"
+1 24 "@MANIFEST@"
+
+1 VERSIONINFO
+FILEVERSION @MAJOR@,@MINOR@,@PATCH@,0
+PRODUCTVERSION @MAJOR@,@MINOR@,@PATCH@,0
+FILEFLAGSMASK 0x3fL
+FILEFLAGS 0x0L
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_APP
+FILESUBTYPE VFT2_UNKNOWN
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "CompanyName", "Anders Stensi\xF6\0"
+            VALUE "FileDescription", "Dialed\0"
+            VALUE "FileVersion", "@VERSION@\0"
+            VALUE "InternalName", "dialed\0"
+            VALUE "OriginalFilename", "dialed.exe\0"
+            VALUE "ProductName", "Dialed\0"
+            VALUE "ProductVersion", "@VERSION@\0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0409, 1200
+    END
+END

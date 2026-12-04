@@ -1,0 +1,17 @@
+name: Test
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - run: rustup toolchain install 1.99.1 --profile minimal --component clippy
+      - run: rustup override set 1.99.1
+      - run: cargo test --locked --workspace
+      - run: cargo clippy --locked --workspace --all-targets -- -D warnings
+      - run: python tests/architecture.py
+      - run: cargo build --locked -p dialed-mcp
+      - run: python tests/mcp.py target/debug/dialed-mcp.exe
+
